@@ -1,0 +1,41 @@
+export const lightColors = {
+  background: '#FFFFFF',
+  surface: '#F5F5F5',
+  text: '#1A1A1A',
+  textSecondary: '#666666',
+  primary: '#2563EB',
+  primaryLight: '#DBEAFE',
+  bullish: '#16A34A',
+  bullishLight: '#DCFCE7',
+  bearish: '#DC2626',
+  bearishLight: '#FEE2E2',
+  neutral: '#6B7280',
+  neutralLight: '#F3F4F6',
+  border: '#E5E7EB',
+  cardBackground: '#FFFFFF',
+  overlay: 'rgba(0,0,0,0.5)',
+  tabBar: '#FFFFFF',
+  tabBarBorder: '#E5E7EB',
+};
+
+export const darkColors = {
+  background: '#0F172A',
+  surface: '#1E293B',
+  text: '#F1F5F9',
+  textSecondary: '#94A3B8',
+  primary: '#3B82F6',
+  primaryLight: '#1E3A5F',
+  bullish: '#22C55E',
+  bullishLight: '#14532D',
+  bearish: '#EF4444',
+  bearishLight: '#7F1D1D',
+  neutral: '#9CA3AF',
+  neutralLight: '#374151',
+  border: '#334155',
+  cardBackground: '#1E293B',
+  overlay: 'rgba(0,0,0,0.7)',
+  tabBar: '#1E293B',
+  tabBarBorder: '#334155',
+};
+
+export type Colors = typeof lightColors;
