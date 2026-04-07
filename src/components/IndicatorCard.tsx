@@ -9,10 +9,9 @@ import { spacing, borderRadius } from '@/theme/spacing';
 
 interface Props {
   indicator: IndicatorReading;
-  large?: boolean;
 }
 
-export function IndicatorCard({ indicator, large }: Props) {
+export function IndicatorCard({ indicator }: Props) {
   const { colors } = useTheme();
   const signalColor = getSentimentColor(indicator.signal, colors);
   const signalBg = getSentimentBgColor(indicator.signal, colors);
@@ -24,25 +23,30 @@ export function IndicatorCard({ indicator, large }: Props) {
         : 'remove-circle';
 
   return (
-    <View style={[styles.card, large && styles.cardLarge, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-      <View style={styles.header}>
-        <ThemedText variant="caption" style={styles.label}>
-          {indicator.name}
-        </ThemedText>
+    <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+      {/* Row 1: Signal badge on the right, value prominent on the left */}
+      <View style={styles.topRow}>
+        <View style={styles.valueBlock}>
+          <ThemedText variant="caption" style={[styles.label, { color: colors.textSecondary }]}>
+            {indicator.name}
+          </ThemedText>
+          <ThemedText variant="subtitle" style={{ color: signalColor, fontWeight: '700', fontSize: 20 }}>
+            {indicator.value}
+          </ThemedText>
+        </View>
         <View style={[styles.signalBadge, { backgroundColor: signalBg }]}>
-          <Ionicons name={signalIcon} size={12} color={signalColor} />
+          <Ionicons name={signalIcon} size={14} color={signalColor} />
           <ThemedText
             variant="caption"
-            style={{ color: signalColor, fontSize: 11, fontWeight: '600', textTransform: 'uppercase' }}
+            style={{ color: signalColor, fontSize: 12, fontWeight: '700', textTransform: 'uppercase' }}
           >
             {indicator.signal}
           </ThemedText>
         </View>
       </View>
-      <ThemedText variant={large ? 'title' : 'subtitle'} style={{ color: signalColor, marginVertical: 2 }}>
-        {indicator.value}
-      </ThemedText>
-      <ThemedText variant="caption" style={{ color: colors.textSecondary, lineHeight: 18 }}>
+
+      {/* Row 2: Description */}
+      <ThemedText variant="caption" style={{ color: colors.textSecondary, lineHeight: 20, marginTop: spacing.sm }}>
         {indicator.description}
       </ThemedText>
     </View>
@@ -55,27 +59,30 @@ const styles = StyleSheet.create({
     borderRadius: borderRadius.md,
     borderWidth: 1,
   },
-  cardLarge: {
-    flex: 1,
-  },
-  header: {
+  topRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: spacing.xs,
+    alignItems: 'flex-start',
+    gap: spacing.md,
+  },
+  valueBlock: {
+    flex: 1,
+    gap: 2,
   },
   label: {
-    fontWeight: '700',
+    fontWeight: '600',
+    fontSize: 12,
+    letterSpacing: 0.5,
     textTransform: 'uppercase',
-    letterSpacing: 1,
-    fontSize: 11,
   },
   signalBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 3,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 2,
+    gap: 4,
+    paddingHorizontal: spacing.sm + 2,
+    paddingVertical: spacing.xs,
     borderRadius: borderRadius.full,
+    alignSelf: 'flex-start',
+    marginTop: 2,
   },
 });

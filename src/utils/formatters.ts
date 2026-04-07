@@ -33,3 +33,35 @@ export function getSentimentBgColor(
   };
   return map[sentiment];
 }
+
+export function formatScore(score: number): string {
+  if (score >= 80) return 'Very Strong';
+  if (score >= 60) return 'Strong';
+  if (score >= 40) return 'Moderate';
+  if (score >= 20) return 'Weak';
+  return 'Very Weak';
+}
+
+export function getScoreColor(score: number): string {
+  if (score >= 70) return '#22C55E';
+  if (score >= 40) return '#F59E0B';
+  return '#EF4444';
+}
+
+export function getDivergenceLabel(type: string): string {
+  const labels: Record<string, string> = {
+    bullish_regular: 'Bullish Regular',
+    bearish_regular: 'Bearish Regular',
+    bullish_hidden: 'Bullish Hidden',
+    bearish_hidden: 'Bearish Hidden',
+  };
+  return labels[type] ?? type;
+}
+
+export function getDirectionColor(
+  direction: 'long' | 'short' | 'neutral',
+  colors: { bullish: string; bearish: string; neutral: string }
+): string {
+  const map = { long: colors.bullish, short: colors.bearish, neutral: colors.neutral };
+  return map[direction];
+}
